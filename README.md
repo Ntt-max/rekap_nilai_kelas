@@ -49,3 +49,51 @@ def input_data_siswa():
             print("Jumlah siswa harus lebih dari 0.")
         except ValueError:
             print("Masukkan bilangan bulat yang benar.")
+for i in range(jumlah):
+        print(f"\nData Siswa ke-{i + 1}")
+        nama = input("Nama siswa: ").strip()
+
+        nilai = []
+        for komponen in ("Tugas", "UTS", "UAS"):
+            while True:
+                try:
+                    skor = float(input(f"Nilai {komponen} (0-100): "))
+                    if 0 <= skor <= 100:
+                        nilai.append(skor)
+                        break
+                    print("Nilai harus berada antara 0 sampai 100.")
+                except ValueError:
+                    print("Masukkan angka yang benar.")
+
+        rata_rata = hitung_rata_rata(nilai)
+
+        daftar_siswa.append({
+            "nama": nama,
+            "tugas": nilai[0],
+            "uts": nilai[1],
+            "uas": nilai[2],
+            "rata_rata": rata_rata,
+            "grade": tentukan_grade(rata_rata),
+            "status": tentukan_status(rata_rata),
+        })
+
+    return daftar_siswa
+
+
+def tampilkan_rekap(daftar_siswa):
+    # Urutkan berdasarkan rata-rata tertinggi.
+    # Siswa dengan nilai sama memperoleh ranking yang sama.
+    daftar_urut = sorted(
+        daftar_siswa,
+        key=lambda siswa: siswa["rata_rata"],
+        reverse=True
+    )
+
+    print("\n" + "=" * 100)
+    print("                         REKAP NILAI SISWA KELAS")
+    print("=" * 100)
+    print(
+        f"{'Rank':<7}{'Nama':<20}{'Tugas':>9}{'UTS':>9}"
+        f"{'UAS':>9}{'Rata-rata':>13}{'Grade':>9}{'Status':>17}"
+    )
+    print("-" * 100)
