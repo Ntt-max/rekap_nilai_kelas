@@ -97,3 +97,53 @@ def tampilkan_rekap(daftar_siswa):
         f"{'UAS':>9}{'Rata-rata':>13}{'Grade':>9}{'Status':>17}"
     )
     print("-" * 100)
+ranking = 0
+    nilai_sebelumnya = None
+    for posisi, siswa in enumerate(daftar_urut, start=1):
+        if siswa["rata_rata"] != nilai_sebelumnya:
+            ranking = posisi
+            nilai_sebelumnya = siswa["rata_rata"]
+
+        print(
+            f"{ranking:<7}{siswa['nama']:<20}"
+            f"{siswa['tugas']:>9.2f}{siswa['uts']:>9.2f}"
+            f"{siswa['uas']:>9.2f}{siswa['rata_rata']:>13.2f}"
+            f"{siswa['grade']:>9}{siswa['status']:>17}"
+        )
+
+    print("=" * 100)
+
+
+def tampilkan_statistik(daftar_siswa):
+    jumlah_siswa = len(daftar_siswa)
+    rata_rata_kelas = sum(
+        siswa["rata_rata"] for siswa in daftar_siswa
+    ) / jumlah_siswa
+
+    jumlah_lulus = sum(
+        siswa["status"] == "LULUS" for siswa in daftar_siswa
+    )
+    jumlah_tidak_lulus = jumlah_siswa - jumlah_lulus
+    persentase_lulus = jumlah_lulus / jumlah_siswa * 100
+
+    print("\n========== STATISTIK KELAS ==========")
+    print(f"Jumlah siswa        : {jumlah_siswa}")
+    print(f"Rata-rata kelas     : {rata_rata_kelas:.2f}")
+    print(f"Jumlah lulus        : {jumlah_lulus}")
+    print(f"Jumlah tidak lulus  : {jumlah_tidak_lulus}")
+    print(f"Persentase kelulusan: {persentase_lulus:.2f}%")
+    print("=====================================")
+
+
+def main():
+    print("=" * 42)
+    print("         PROGRAM REKAP NILAI KELAS")
+    print("=" * 42)
+
+    daftar_siswa = input_data_siswa()
+    tampilkan_rekap(daftar_siswa)
+    tampilkan_statistik(daftar_siswa)
+
+
+if __name__ == "__main__":
+    main()
