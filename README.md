@@ -1,3 +1,7 @@
+#Anggota kelompok:
+#Angisia Tuauni (26084000017)
+#Wiliams Nik Jovi (26084000013)
+#Natanael Bayu Pamungkas (26084000023)
 # ==========================================
 # PROGRAM REKAP NILAI KELAS
 # ==========================================
